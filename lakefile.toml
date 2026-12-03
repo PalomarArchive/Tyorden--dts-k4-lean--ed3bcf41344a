@@ -1,0 +1,22 @@
+name = "dts"
+version = "0.1.0"
+defaultTargets = ["DTS", "Challenge", "Solution"]
+
+# Mathlib v4.35.0, as in the author's earlier Lean projects. The definitions and the checks of
+# the sets need only Lean core; Mathlib supplies list lemmas and tactics for the general
+# lower bounds (DTS/LowerBound.lean).
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.35.0"
+
+[[lean_lib]]
+name = "DTS"
+
+# The registry pair named in comparator.json: the statements alone, with `sorry`, and the
+# module that connects them to the proofs.
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"

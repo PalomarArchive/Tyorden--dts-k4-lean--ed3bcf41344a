@@ -1,0 +1,359 @@
+BUILD_LOG for lean_dts_2026-12-02 (final state, with the Palomar registry files)
+Date: Wed Dec  2 16:23:16 PST 2026
+Machine power: Now drawing from 'AC Power'
+
+== lean --version
+Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+== lake --version
+Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)
+
+== python3 tools/verify_dts.py (independent Python check of the source files)
+OK   dts_16_4_scope160_perfect.txt 16 160 None 2337 [True, True, True, True, True, True] 11e57c2a1447c28d4d78e3ddc38710f8f6e2986ad6d7dc8fa4cf7c8e5747934d
+OK   dts_17_4_scope171.txt 17 171 166 2639 [True, True, True, True, True, True] 505e2e85d863a3e2ca913a100a451bb4a97c07deee76215ea4050a799d395380
+OK   dts_18_4_scope180_perfect.txt 18 180 None 2958 [True, True, True, True, True, True] c6d5b29ae1f20fa819e597f7a335c30b36e2c62098f50c3c607a1f9d3b949f15
+OK   dts_19_4_scope191.txt 19 191 176 3290 [True, True, True, True, True, True] cdb1b6e64f78b72319b9c5db4711439144676a8eb7f74b3d96963695c44ff438
+OK   dts_20_4_scope200_perfect.txt 20 200 None 3646 [True, True, True, True, True, True] 61c49f6fc882c031eadc8c8e5410e328054236cf3be9fb50b08d3f7e7c51e522
+OK   dts_21_4_scope211.txt 21 211 190 4022 [True, True, True, True, True, True] a78c06ce6d22341a2991124a643c3edf4cefcee7335024d33713cc6fe8baf54c
+OK   dts_22_4_scope220_perfect.txt 22 220 None 4403 [True, True, True, True, True, True] 325e9f8dc1cfa43146718e378d5458aa9f3db4e7267521e2537aa08b386dc500
+OK   dts_24_4_scope240_perfect.txt 24 240 None 5239 [True, True, True, True, True, True] d45f92c6689dc2952fe2fc922225932cba390de9ac956ef26b60e1da4ef9ae41
+OK   dts_16_4_scope160_perfect_sumlen2333.txt 16 160 None 2333 [True, True, True, True, True, True] 1d09db8f835db9e7dac770cd2c271b3ff911a6aa34e82b43c81e20db1c9f6bda
+OK   dts_18_4_scope180_perfect_sumlen2948.txt 18 180 None 2948 [True, True, True, True, True, True] 5415f6f8776fad84af3a5101dcb23ec0612729c3fb6cc098758bb13cd5451f3e
+OK   dts_18_4_scope180_perfect_sumlen2950.txt 18 180 None 2950 [True, True, True, True, True, True] b7d58946b31e42297942f26d9b0f7fb1f8bb985fac6b3bb2e42d61197716c2a3
+OK   dts_20_4_scope200_perfect_sumlen3637.txt 20 200 None 3637 [True, True, True, True, True, True] 1e360ab58089c8deff9f0fd921404bc7d5e102e972c19dfebaf6ced1ea4cb11d
+ALL OK
+
+== python3 tools/gen_lean.py (regenerates DTS/Data.lean, DTS/Sets.lean and Challenge.lean)
+wrote DTS/Data.lean, DTS/Sets.lean and Challenge.lean; all twelve files agree with the stated values
+
+== Challenge.lean size (registry limits: warning above 300 lines or 32 KiB)
+     297   18032 Challenge.lean
+
+== clean build: rm -rf .lake/build; lake build (targets DTS, Challenge, Solution; network denied by sandbox-exec; Mathlib v4.35.0 reused from a local build)
+start: Wed Dec  2 16:23:16 PST 2026
+✔ [9047/9056] Built DTS.Data (468ms)
+✔ [9048/9056] Built DTS.Defs (4.4s)
+⚠ [9049/9056] Built Challenge (4.8s)
+warning: Challenge.lean:99:8: declaration uses `sorry`
+warning: Challenge.lean:103:8: declaration uses `sorry`
+warning: Challenge.lean:191:8: declaration uses `sorry`
+warning: Challenge.lean:195:8: declaration uses `sorry`
+warning: Challenge.lean:200:8: declaration uses `sorry`
+warning: Challenge.lean:204:8: declaration uses `sorry`
+warning: Challenge.lean:209:8: declaration uses `sorry`
+warning: Challenge.lean:213:8: declaration uses `sorry`
+warning: Challenge.lean:218:8: declaration uses `sorry`
+warning: Challenge.lean:222:8: declaration uses `sorry`
+warning: Challenge.lean:227:8: declaration uses `sorry`
+warning: Challenge.lean:231:8: declaration uses `sorry`
+warning: Challenge.lean:236:8: declaration uses `sorry`
+warning: Challenge.lean:240:8: declaration uses `sorry`
+warning: Challenge.lean:245:8: declaration uses `sorry`
+warning: Challenge.lean:249:8: declaration uses `sorry`
+warning: Challenge.lean:254:8: declaration uses `sorry`
+warning: Challenge.lean:258:8: declaration uses `sorry`
+warning: Challenge.lean:263:8: declaration uses `sorry`
+warning: Challenge.lean:267:8: declaration uses `sorry`
+warning: Challenge.lean:272:8: declaration uses `sorry`
+warning: Challenge.lean:276:8: declaration uses `sorry`
+warning: Challenge.lean:281:8: declaration uses `sorry`
+warning: Challenge.lean:285:8: declaration uses `sorry`
+warning: Challenge.lean:290:8: declaration uses `sorry`
+warning: Challenge.lean:294:8: declaration uses `sorry`
+✔ [9051/9056] Built DTS.LowerBound (4.5s)
+✔ [9052/9056] Built DTS.Sets (11s)
+✔ [9053/9056] Built DTS (4.2s)
+✔ [9055/9056] Built Solution (4.2s)
+Build completed successfully (9056 jobs).
+real 33.27
+user 28.61
+sys 17.32
+end: Wed Dec  2 16:23:49 PST 2026
+(The 26 'declaration uses sorry' warnings are the intended placeholders in Challenge.lean.)
+
+== lake env lean Axioms.lean
+start: Wed Dec  2 16:23:49 PST 2026
+'DTS.scope_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DTS.scope_ge_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DTS.S16_main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DTS.S17_main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DTS.S18_main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DTS.S19_main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DTS.S20_main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DTS.S21_main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DTS.S22_main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DTS.S24_main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DTS.S16_2333_main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DTS.S18_2948_main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DTS.S18_2950_main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DTS.S20_3637_main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DTS.S16_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DTS.S17_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DTS.S18_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DTS.S19_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DTS.S20_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DTS.S21_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DTS.S22_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DTS.S24_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DTS.S16_2333_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DTS.S18_2948_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DTS.S18_2950_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DTS.S20_3637_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+real 5.84
+user 2.84
+sys 3.46
+end: Wed Dec  2 16:23:55 PST 2026
+
+== local statement comparison: lake env lean --run tools/CompareStatements.lean <the 26 names of comparator.json>
+start: Wed Dec  2 16:23:55 PST 2026
+DTS.scope_ge: type identical in Challenge and Solution: true
+DTS.scope_ge: 149 constants in the statement's closure, 0 differ
+DTS.scope_ge: of these, declared in Challenge itself: #[DTS.IsDTS, DTS.IsRuler, DTS.diffs, DTS.diffs._f, DTS.diffs.match_1, DTS.rulerDiffs, DTS.rulerDiffs._f, DTS.rulerDiffs.match_1, DTS.rulerLen, DTS.scope, DTS.scope._f]
+DTS.scope_ge: axioms used by the Solution proof: #[Classical.choice, Quot.sound, propext]
+DTS.scope_ge: Challenge placeholder uses sorryAx: true
+DTS.scope_ge_odd: type identical in Challenge and Solution: true
+DTS.scope_ge_odd: 180 constants in the statement's closure, 0 differ
+DTS.scope_ge_odd: of these, declared in Challenge itself: #[DTS.IsDTS, DTS.IsRuler, DTS.diffs, DTS.diffs._f, DTS.diffs.match_1, DTS.rulerDiffs, DTS.rulerDiffs._f, DTS.rulerDiffs.match_1, DTS.rulerLen, DTS.scope, DTS.scope._f]
+DTS.scope_ge_odd: axioms used by the Solution proof: #[Classical.choice, Quot.sound, propext]
+DTS.scope_ge_odd: Challenge placeholder uses sorryAx: true
+DTS.S16_main: type identical in Challenge and Solution: true
+DTS.S16_main: 162 constants in the statement's closure, 0 differ
+DTS.S16_main: of these, declared in Challenge itself: #[DTS.IsDTS, DTS.IsPerfect, DTS.IsRuler, DTS.S16, DTS.diffs, DTS.diffs._f, DTS.diffs.match_1, DTS.rulerDiffs, DTS.rulerDiffs._f, DTS.rulerDiffs.match_1, DTS.rulerLen, DTS.scope, DTS.scope._f, DTS.sumLen, DTS.sumLen._f]
+DTS.S16_main: axioms used by the Solution proof: #[Classical.choice, Quot.sound, propext]
+DTS.S16_main: Challenge placeholder uses sorryAx: true
+DTS.S17_main: type identical in Challenge and Solution: true
+DTS.S17_main: 166 constants in the statement's closure, 0 differ
+DTS.S17_main: of these, declared in Challenge itself: #[DTS.IsDTS, DTS.IsRuler, DTS.S17, DTS.diffs, DTS.diffs._f, DTS.diffs.match_1, DTS.rulerDiffs, DTS.rulerDiffs._f, DTS.rulerDiffs.match_1, DTS.rulerLen, DTS.scope, DTS.scope._f, DTS.sumLen, DTS.sumLen._f]
+DTS.S17_main: axioms used by the Solution proof: #[Classical.choice, Quot.sound, propext]
+DTS.S17_main: Challenge placeholder uses sorryAx: true
+DTS.S18_main: type identical in Challenge and Solution: true
+DTS.S18_main: 162 constants in the statement's closure, 0 differ
+DTS.S18_main: of these, declared in Challenge itself: #[DTS.IsDTS, DTS.IsPerfect, DTS.IsRuler, DTS.S18, DTS.diffs, DTS.diffs._f, DTS.diffs.match_1, DTS.rulerDiffs, DTS.rulerDiffs._f, DTS.rulerDiffs.match_1, DTS.rulerLen, DTS.scope, DTS.scope._f, DTS.sumLen, DTS.sumLen._f]
+DTS.S18_main: axioms used by the Solution proof: #[Classical.choice, Quot.sound, propext]
+DTS.S18_main: Challenge placeholder uses sorryAx: true
+DTS.S19_main: type identical in Challenge and Solution: true
+DTS.S19_main: 166 constants in the statement's closure, 0 differ
+DTS.S19_main: of these, declared in Challenge itself: #[DTS.IsDTS, DTS.IsRuler, DTS.S19, DTS.diffs, DTS.diffs._f, DTS.diffs.match_1, DTS.rulerDiffs, DTS.rulerDiffs._f, DTS.rulerDiffs.match_1, DTS.rulerLen, DTS.scope, DTS.scope._f, DTS.sumLen, DTS.sumLen._f]
+DTS.S19_main: axioms used by the Solution proof: #[Classical.choice, Quot.sound, propext]
+DTS.S19_main: Challenge placeholder uses sorryAx: true
+DTS.S20_main: type identical in Challenge and Solution: true
+DTS.S20_main: 162 constants in the statement's closure, 0 differ
+DTS.S20_main: of these, declared in Challenge itself: #[DTS.IsDTS, DTS.IsPerfect, DTS.IsRuler, DTS.S20, DTS.diffs, DTS.diffs._f, DTS.diffs.match_1, DTS.rulerDiffs, DTS.rulerDiffs._f, DTS.rulerDiffs.match_1, DTS.rulerLen, DTS.scope, DTS.scope._f, DTS.sumLen, DTS.sumLen._f]
+DTS.S20_main: axioms used by the Solution proof: #[Classical.choice, Quot.sound, propext]
+DTS.S20_main: Challenge placeholder uses sorryAx: true
+DTS.S21_main: type identical in Challenge and Solution: true
+DTS.S21_main: 166 constants in the statement's closure, 0 differ
+DTS.S21_main: of these, declared in Challenge itself: #[DTS.IsDTS, DTS.IsRuler, DTS.S21, DTS.diffs, DTS.diffs._f, DTS.diffs.match_1, DTS.rulerDiffs, DTS.rulerDiffs._f, DTS.rulerDiffs.match_1, DTS.rulerLen, DTS.scope, DTS.scope._f, DTS.sumLen, DTS.sumLen._f]
+DTS.S21_main: axioms used by the Solution proof: #[Classical.choice, Quot.sound, propext]
+DTS.S21_main: Challenge placeholder uses sorryAx: true
+DTS.S22_main: type identical in Challenge and Solution: true
+DTS.S22_main: 162 constants in the statement's closure, 0 differ
+DTS.S22_main: of these, declared in Challenge itself: #[DTS.IsDTS, DTS.IsPerfect, DTS.IsRuler, DTS.S22, DTS.diffs, DTS.diffs._f, DTS.diffs.match_1, DTS.rulerDiffs, DTS.rulerDiffs._f, DTS.rulerDiffs.match_1, DTS.rulerLen, DTS.scope, DTS.scope._f, DTS.sumLen, DTS.sumLen._f]
+DTS.S22_main: axioms used by the Solution proof: #[Classical.choice, Quot.sound, propext]
+DTS.S22_main: Challenge placeholder uses sorryAx: true
+DTS.S24_main: type identical in Challenge and Solution: true
+DTS.S24_main: 162 constants in the statement's closure, 0 differ
+DTS.S24_main: of these, declared in Challenge itself: #[DTS.IsDTS, DTS.IsPerfect, DTS.IsRuler, DTS.S24, DTS.diffs, DTS.diffs._f, DTS.diffs.match_1, DTS.rulerDiffs, DTS.rulerDiffs._f, DTS.rulerDiffs.match_1, DTS.rulerLen, DTS.scope, DTS.scope._f, DTS.sumLen, DTS.sumLen._f]
+DTS.S24_main: axioms used by the Solution proof: #[Classical.choice, Quot.sound, propext]
+DTS.S24_main: Challenge placeholder uses sorryAx: true
+DTS.S16_2333_main: type identical in Challenge and Solution: true
+DTS.S16_2333_main: 162 constants in the statement's closure, 0 differ
+DTS.S16_2333_main: of these, declared in Challenge itself: #[DTS.IsDTS, DTS.IsPerfect, DTS.IsRuler, DTS.S16_2333, DTS.diffs, DTS.diffs._f, DTS.diffs.match_1, DTS.rulerDiffs, DTS.rulerDiffs._f, DTS.rulerDiffs.match_1, DTS.rulerLen, DTS.scope, DTS.scope._f, DTS.sumLen, DTS.sumLen._f]
+DTS.S16_2333_main: axioms used by the Solution proof: #[Classical.choice, Quot.sound, propext]
+DTS.S16_2333_main: Challenge placeholder uses sorryAx: true
+DTS.S18_2948_main: type identical in Challenge and Solution: true
+DTS.S18_2948_main: 162 constants in the statement's closure, 0 differ
+DTS.S18_2948_main: of these, declared in Challenge itself: #[DTS.IsDTS, DTS.IsPerfect, DTS.IsRuler, DTS.S18_2948, DTS.diffs, DTS.diffs._f, DTS.diffs.match_1, DTS.rulerDiffs, DTS.rulerDiffs._f, DTS.rulerDiffs.match_1, DTS.rulerLen, DTS.scope, DTS.scope._f, DTS.sumLen, DTS.sumLen._f]
+DTS.S18_2948_main: axioms used by the Solution proof: #[Classical.choice, Quot.sound, propext]
+DTS.S18_2948_main: Challenge placeholder uses sorryAx: true
+DTS.S18_2950_main: type identical in Challenge and Solution: true
+DTS.S18_2950_main: 162 constants in the statement's closure, 0 differ
+DTS.S18_2950_main: of these, declared in Challenge itself: #[DTS.IsDTS, DTS.IsPerfect, DTS.IsRuler, DTS.S18_2950, DTS.diffs, DTS.diffs._f, DTS.diffs.match_1, DTS.rulerDiffs, DTS.rulerDiffs._f, DTS.rulerDiffs.match_1, DTS.rulerLen, DTS.scope, DTS.scope._f, DTS.sumLen, DTS.sumLen._f]
+DTS.S18_2950_main: axioms used by the Solution proof: #[Classical.choice, Quot.sound, propext]
+DTS.S18_2950_main: Challenge placeholder uses sorryAx: true
+DTS.S20_3637_main: type identical in Challenge and Solution: true
+DTS.S20_3637_main: 162 constants in the statement's closure, 0 differ
+DTS.S20_3637_main: of these, declared in Challenge itself: #[DTS.IsDTS, DTS.IsPerfect, DTS.IsRuler, DTS.S20_3637, DTS.diffs, DTS.diffs._f, DTS.diffs.match_1, DTS.rulerDiffs, DTS.rulerDiffs._f, DTS.rulerDiffs.match_1, DTS.rulerLen, DTS.scope, DTS.scope._f, DTS.sumLen, DTS.sumLen._f]
+DTS.S20_3637_main: axioms used by the Solution proof: #[Classical.choice, Quot.sound, propext]
+DTS.S20_3637_main: Challenge placeholder uses sorryAx: true
+DTS.S16_optimal: type identical in Challenge and Solution: true
+DTS.S16_optimal: 140 constants in the statement's closure, 0 differ
+DTS.S16_optimal: of these, declared in Challenge itself: #[DTS.IsDTS, DTS.IsRuler, DTS.S16, DTS.diffs, DTS.diffs._f, DTS.diffs.match_1, DTS.rulerDiffs, DTS.rulerDiffs._f, DTS.rulerDiffs.match_1, DTS.rulerLen, DTS.scope, DTS.scope._f]
+DTS.S16_optimal: axioms used by the Solution proof: #[Classical.choice, Quot.sound, propext]
+DTS.S16_optimal: Challenge placeholder uses sorryAx: true
+DTS.S17_optimal: type identical in Challenge and Solution: true
+DTS.S17_optimal: 140 constants in the statement's closure, 0 differ
+DTS.S17_optimal: of these, declared in Challenge itself: #[DTS.IsDTS, DTS.IsRuler, DTS.S17, DTS.diffs, DTS.diffs._f, DTS.diffs.match_1, DTS.rulerDiffs, DTS.rulerDiffs._f, DTS.rulerDiffs.match_1, DTS.rulerLen, DTS.scope, DTS.scope._f]
+DTS.S17_optimal: axioms used by the Solution proof: #[Classical.choice, Quot.sound, propext]
+DTS.S17_optimal: Challenge placeholder uses sorryAx: true
+DTS.S18_optimal: type identical in Challenge and Solution: true
+DTS.S18_optimal: 140 constants in the statement's closure, 0 differ
+DTS.S18_optimal: of these, declared in Challenge itself: #[DTS.IsDTS, DTS.IsRuler, DTS.S18, DTS.diffs, DTS.diffs._f, DTS.diffs.match_1, DTS.rulerDiffs, DTS.rulerDiffs._f, DTS.rulerDiffs.match_1, DTS.rulerLen, DTS.scope, DTS.scope._f]
+DTS.S18_optimal: axioms used by the Solution proof: #[Classical.choice, Quot.sound, propext]
+DTS.S18_optimal: Challenge placeholder uses sorryAx: true
+DTS.S19_optimal: type identical in Challenge and Solution: true
+DTS.S19_optimal: 140 constants in the statement's closure, 0 differ
+DTS.S19_optimal: of these, declared in Challenge itself: #[DTS.IsDTS, DTS.IsRuler, DTS.S19, DTS.diffs, DTS.diffs._f, DTS.diffs.match_1, DTS.rulerDiffs, DTS.rulerDiffs._f, DTS.rulerDiffs.match_1, DTS.rulerLen, DTS.scope, DTS.scope._f]
+DTS.S19_optimal: axioms used by the Solution proof: #[Classical.choice, Quot.sound, propext]
+DTS.S19_optimal: Challenge placeholder uses sorryAx: true
+DTS.S20_optimal: type identical in Challenge and Solution: true
+DTS.S20_optimal: 140 constants in the statement's closure, 0 differ
+DTS.S20_optimal: of these, declared in Challenge itself: #[DTS.IsDTS, DTS.IsRuler, DTS.S20, DTS.diffs, DTS.diffs._f, DTS.diffs.match_1, DTS.rulerDiffs, DTS.rulerDiffs._f, DTS.rulerDiffs.match_1, DTS.rulerLen, DTS.scope, DTS.scope._f]
+DTS.S20_optimal: axioms used by the Solution proof: #[Classical.choice, Quot.sound, propext]
+DTS.S20_optimal: Challenge placeholder uses sorryAx: true
+DTS.S21_optimal: type identical in Challenge and Solution: true
+DTS.S21_optimal: 140 constants in the statement's closure, 0 differ
+DTS.S21_optimal: of these, declared in Challenge itself: #[DTS.IsDTS, DTS.IsRuler, DTS.S21, DTS.diffs, DTS.diffs._f, DTS.diffs.match_1, DTS.rulerDiffs, DTS.rulerDiffs._f, DTS.rulerDiffs.match_1, DTS.rulerLen, DTS.scope, DTS.scope._f]
+DTS.S21_optimal: axioms used by the Solution proof: #[Classical.choice, Quot.sound, propext]
+DTS.S21_optimal: Challenge placeholder uses sorryAx: true
+DTS.S22_optimal: type identical in Challenge and Solution: true
+DTS.S22_optimal: 140 constants in the statement's closure, 0 differ
+DTS.S22_optimal: of these, declared in Challenge itself: #[DTS.IsDTS, DTS.IsRuler, DTS.S22, DTS.diffs, DTS.diffs._f, DTS.diffs.match_1, DTS.rulerDiffs, DTS.rulerDiffs._f, DTS.rulerDiffs.match_1, DTS.rulerLen, DTS.scope, DTS.scope._f]
+DTS.S22_optimal: axioms used by the Solution proof: #[Classical.choice, Quot.sound, propext]
+DTS.S22_optimal: Challenge placeholder uses sorryAx: true
+DTS.S24_optimal: type identical in Challenge and Solution: true
+DTS.S24_optimal: 140 constants in the statement's closure, 0 differ
+DTS.S24_optimal: of these, declared in Challenge itself: #[DTS.IsDTS, DTS.IsRuler, DTS.S24, DTS.diffs, DTS.diffs._f, DTS.diffs.match_1, DTS.rulerDiffs, DTS.rulerDiffs._f, DTS.rulerDiffs.match_1, DTS.rulerLen, DTS.scope, DTS.scope._f]
+DTS.S24_optimal: axioms used by the Solution proof: #[Classical.choice, Quot.sound, propext]
+DTS.S24_optimal: Challenge placeholder uses sorryAx: true
+DTS.S16_2333_optimal: type identical in Challenge and Solution: true
+DTS.S16_2333_optimal: 140 constants in the statement's closure, 0 differ
+DTS.S16_2333_optimal: of these, declared in Challenge itself: #[DTS.IsDTS, DTS.IsRuler, DTS.S16_2333, DTS.diffs, DTS.diffs._f, DTS.diffs.match_1, DTS.rulerDiffs, DTS.rulerDiffs._f, DTS.rulerDiffs.match_1, DTS.rulerLen, DTS.scope, DTS.scope._f]
+DTS.S16_2333_optimal: axioms used by the Solution proof: #[Classical.choice, Quot.sound, propext]
+DTS.S16_2333_optimal: Challenge placeholder uses sorryAx: true
+DTS.S18_2948_optimal: type identical in Challenge and Solution: true
+DTS.S18_2948_optimal: 140 constants in the statement's closure, 0 differ
+DTS.S18_2948_optimal: of these, declared in Challenge itself: #[DTS.IsDTS, DTS.IsRuler, DTS.S18_2948, DTS.diffs, DTS.diffs._f, DTS.diffs.match_1, DTS.rulerDiffs, DTS.rulerDiffs._f, DTS.rulerDiffs.match_1, DTS.rulerLen, DTS.scope, DTS.scope._f]
+DTS.S18_2948_optimal: axioms used by the Solution proof: #[Classical.choice, Quot.sound, propext]
+DTS.S18_2948_optimal: Challenge placeholder uses sorryAx: true
+DTS.S18_2950_optimal: type identical in Challenge and Solution: true
+DTS.S18_2950_optimal: 140 constants in the statement's closure, 0 differ
+DTS.S18_2950_optimal: of these, declared in Challenge itself: #[DTS.IsDTS, DTS.IsRuler, DTS.S18_2950, DTS.diffs, DTS.diffs._f, DTS.diffs.match_1, DTS.rulerDiffs, DTS.rulerDiffs._f, DTS.rulerDiffs.match_1, DTS.rulerLen, DTS.scope, DTS.scope._f]
+DTS.S18_2950_optimal: axioms used by the Solution proof: #[Classical.choice, Quot.sound, propext]
+DTS.S18_2950_optimal: Challenge placeholder uses sorryAx: true
+DTS.S20_3637_optimal: type identical in Challenge and Solution: true
+DTS.S20_3637_optimal: 140 constants in the statement's closure, 0 differ
+DTS.S20_3637_optimal: of these, declared in Challenge itself: #[DTS.IsDTS, DTS.IsRuler, DTS.S20_3637, DTS.diffs, DTS.diffs._f, DTS.diffs.match_1, DTS.rulerDiffs, DTS.rulerDiffs._f, DTS.rulerDiffs.match_1, DTS.rulerLen, DTS.scope, DTS.scope._f]
+DTS.S20_3637_optimal: axioms used by the Solution proof: #[Classical.choice, Quot.sound, propext]
+DTS.S20_3637_optimal: Challenge placeholder uses sorryAx: true
+RESULT: PASS
+real 22.22
+user 8.63
+sys 11.09
+exit: 0
+end: Wed Dec  2 16:24:17 PST 2026
+
+== kernel replay of the project modules: lake env leanchecker DTS.Data DTS.Defs DTS.LowerBound DTS.Sets DTS Solution
+real 65.61
+user 28.64
+sys 86.56
+exit: 0
+
+== lake comparator --config comparator.json (the registry's checker; expected to stop on macOS)
+error: `lake comparator` sandboxes the code it checks with `bwrap`, which needs Linux namespaces.
+
+== shasum -a 256 of the source files
+1d09db8f835db9e7dac770cd2c271b3ff911a6aa34e82b43c81e20db1c9f6bda  dts_16_4_scope160_perfect_sumlen2333.txt
+11e57c2a1447c28d4d78e3ddc38710f8f6e2986ad6d7dc8fa4cf7c8e5747934d  dts_16_4_scope160_perfect.txt
+505e2e85d863a3e2ca913a100a451bb4a97c07deee76215ea4050a799d395380  dts_17_4_scope171.txt
+5415f6f8776fad84af3a5101dcb23ec0612729c3fb6cc098758bb13cd5451f3e  dts_18_4_scope180_perfect_sumlen2948.txt
+b7d58946b31e42297942f26d9b0f7fb1f8bb985fac6b3bb2e42d61197716c2a3  dts_18_4_scope180_perfect_sumlen2950.txt
+c6d5b29ae1f20fa819e597f7a335c30b36e2c62098f50c3c607a1f9d3b949f15  dts_18_4_scope180_perfect.txt
+cdb1b6e64f78b72319b9c5db4711439144676a8eb7f74b3d96963695c44ff438  dts_19_4_scope191.txt
+1e360ab58089c8deff9f0fd921404bc7d5e102e972c19dfebaf6ced1ea4cb11d  dts_20_4_scope200_perfect_sumlen3637.txt
+61c49f6fc882c031eadc8c8e5410e328054236cf3be9fb50b08d3f7e7c51e522  dts_20_4_scope200_perfect.txt
+a78c06ce6d22341a2991124a643c3edf4cefcee7335024d33713cc6fe8baf54c  dts_21_4_scope211.txt
+325e9f8dc1cfa43146718e378d5458aa9f3db4e7267521e2537aa08b386dc500  dts_22_4_scope220_perfect.txt
+d45f92c6689dc2952fe2fc922225932cba390de9ac956ef26b60e1da4ef9ae41  dts_24_4_scope240_perfect.txt
+
+== scan of DTS/, DTS.lean and Solution.lean for sorry, admit, native_decide, axiom declarations
+none found
+
+== every .lean file starts with the module header (registry rule)
+./Solution.lean: module
+./DTS.lean: module
+./Axioms.lean: module
+./Challenge.lean: module
+./DTS/Data.lean: module
+./DTS/Sets.lean: module
+./DTS/Defs.lean: module
+./DTS/LowerBound.lean: module
+./tools/CompareStatements.lean: module
+
+================================================================
+APPENDED: re-check after the independent statement audit's prose fixes (no .lean file changed)
+Date: Wed Dec  2 16:32:17 PST 2026
+Machine power: Now drawing from 'AC Power'
+
+== clean build: rm -rf .lake/build; lake build
+start: Wed Dec  2 16:32:17 PST 2026
+✔ [9047/9056] Built DTS.Data (474ms)
+✔ [9048/9056] Built DTS.Defs (3.6s)
+⚠ [9049/9056] Built Challenge (4.0s)
+✔ [9051/9056] Built DTS.LowerBound (4.6s)
+✔ [9052/9056] Built DTS.Sets (11s)
+✔ [9053/9056] Built DTS (4.1s)
+✔ [9055/9056] Built Solution (4.2s)
+Build completed successfully (9056 jobs).
+real 32.43
+user 28.47
+sys 17.27
+end: Wed Dec  2 16:32:49 PST 2026
+(The 26 intended 'declaration uses sorry' warnings of Challenge.lean are filtered from this section.)
+
+== lake env lean Axioms.lean
+'DTS.scope_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DTS.scope_ge_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DTS.S16_main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DTS.S17_main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DTS.S18_main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DTS.S19_main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DTS.S20_main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DTS.S21_main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DTS.S22_main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DTS.S24_main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DTS.S16_2333_main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DTS.S18_2948_main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DTS.S18_2950_main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DTS.S20_3637_main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DTS.S16_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DTS.S17_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DTS.S18_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DTS.S19_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DTS.S20_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DTS.S21_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DTS.S22_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DTS.S24_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DTS.S16_2333_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DTS.S18_2948_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DTS.S18_2950_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DTS.S20_3637_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+== lake env lean --run tools/CompareStatements.lean <the 26 names of comparator.json>
+   1 DTS.S16_2333_main: 162 constants in the statement's closure, 0 differ
+   1 DTS.S16_2333_optimal: 140 constants in the statement's closure, 0 differ
+   1 DTS.S16_main: 162 constants in the statement's closure, 0 differ
+   1 DTS.S16_optimal: 140 constants in the statement's closure, 0 differ
+   1 DTS.S17_main: 166 constants in the statement's closure, 0 differ
+   1 DTS.S17_optimal: 140 constants in the statement's closure, 0 differ
+   1 DTS.S18_2948_main: 162 constants in the statement's closure, 0 differ
+   1 DTS.S18_2948_optimal: 140 constants in the statement's closure, 0 differ
+   1 DTS.S18_2950_main: 162 constants in the statement's closure, 0 differ
+   1 DTS.S18_2950_optimal: 140 constants in the statement's closure, 0 differ
+   1 DTS.S18_main: 162 constants in the statement's closure, 0 differ
+   1 DTS.S18_optimal: 140 constants in the statement's closure, 0 differ
+   1 DTS.S19_main: 166 constants in the statement's closure, 0 differ
+   1 DTS.S19_optimal: 140 constants in the statement's closure, 0 differ
+   1 DTS.S20_3637_main: 162 constants in the statement's closure, 0 differ
+   1 DTS.S20_3637_optimal: 140 constants in the statement's closure, 0 differ
+   1 DTS.S20_main: 162 constants in the statement's closure, 0 differ
+   1 DTS.S20_optimal: 140 constants in the statement's closure, 0 differ
+   1 DTS.S21_main: 166 constants in the statement's closure, 0 differ
+   1 DTS.S21_optimal: 140 constants in the statement's closure, 0 differ
+   1 DTS.S22_main: 162 constants in the statement's closure, 0 differ
+   1 DTS.S22_optimal: 140 constants in the statement's closure, 0 differ
+   1 DTS.S24_main: 162 constants in the statement's closure, 0 differ
+   1 DTS.S24_optimal: 140 constants in the statement's closure, 0 differ
+   1 DTS.scope_ge_odd: 180 constants in the statement's closure, 0 differ
+   1 DTS.scope_ge: 149 constants in the statement's closure, 0 differ
+   1 RESULT: PASS
+end: Wed Dec  2 16:33:11 PST 2026

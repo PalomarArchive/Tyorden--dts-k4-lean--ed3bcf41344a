@@ -1,0 +1,221 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# formalization.yaml v0.4 (https://github.com/mathlib-initiative/formalization.yaml)
+version: "v0.4"
+
+project:
+  name: "Optimal (n,4) difference triangle sets for n = 16 to 22 and n = 24, and four perfect sets with small sum of lengths"
+  description: >-
+    Lean 4 proofs about twelve explicit (n,4) difference triangle sets. An (n,4) difference
+    triangle set is a list of n rulers, each with five integer marks 0 = x_0 < x_1 < ... < x_4,
+    such that the 10n differences x_j - x_i (i < j, same ruler), taken over all rulers, are
+    pairwise distinct; its scope is its largest mark. The project proves that every (n,4)
+    difference triangle set has scope at least 10n, and at least 10n + 1 when n is odd (a
+    parity argument). For n = 16, 17, 18, 19, 20, 21, 22 and 24 it proves that an explicit set
+    is an (n,4) difference triangle set of scope 160, 171, 180, 191, 200, 211, 220 and 240, so
+    that the least scope is 10n for even n and 10n + 1 for odd n at these values; the sets for
+    even n are perfect (their differences are exactly 1, ..., 10n), and for n = 17, 19 and 21
+    the differences are exactly 1, ..., scope without 166, 176 and 190. It also proves four
+    further perfect sets, for n = 16, 18, 18 and 20, with sums of lengths (the sum of the
+    largest marks of the rulers) 2333, 2948, 2950 and 3637, and states the sum of lengths of
+    every set. Every computed property of each set (rulers, differences, scope, sum of
+    lengths) is checked inside Lean's kernel (decide +kernel), with no native_decide;
+    optimality follows from the two general bounds. The proofs use only the axioms propext,
+    Quot.sound and Classical.choice. (Background, not formalized: the least scope was
+    previously known for n up to 15, from the Handbook of Combinatorial Designs; Shehadeh,
+    Kschischang, Sukmadji and Kingsford; and Shehadeh, Kingsford and Kschischang.) The twelve
+    sets were found by a randomized computer search and published in the author's Zenodo
+    record (doi:10.5281/zenodo.24764695, versions 1 to 5), which this project formalizes; the
+    search and the literature account are not part of the formalization. The case n = 23 and the cases
+    n >= 25 are not treated.
+  authors:
+    - "Tyler Satchel Orden"
+  responsible_maintainers:
+    - "Tyler Satchel Orden"
+  license: "MIT"
+  # Extra keys (allowed by the standard): identifiers for the author and the repository.
+  author_orcid: "https://orcid.org/0009-0004-9205-7422"
+  repository_url: "https://github.com/Tyorden/dts-k4-lean"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05B10", "05B30"]
+
+sources:
+  - title: "Optimal difference triangle sets for k = 4, n = 16 to 22 and n = 24, low sum-of-lengths perfect sets for n = 16, 18 and 20, and the search code"
+    authors:
+      - "Tyler Satchel Orden"
+    id: "https://doi.org/10.5281/zenodo.24764695"
+    type: "other"
+    location: "files dts_16_4_scope160_perfect.txt, dts_17_4_scope171.txt, dts_18_4_scope180_perfect.txt, dts_19_4_scope191.txt, dts_20_4_scope200_perfect.txt, dts_21_4_scope211.txt, dts_22_4_scope220_perfect.txt, dts_24_4_scope240_perfect.txt, dts_16_4_scope160_perfect_sumlen2333.txt, dts_18_4_scope180_perfect_sumlen2948.txt, dts_18_4_scope180_perfect_sumlen2950.txt, dts_20_4_scope200_perfect_sumlen3637.txt (version 7, 2 December 2026)"
+    relationship: "formalizes"
+    note: >-
+      Data record by the author of this formalization (Zenodo; not peer reviewed). It gives
+      the twelve sets, one ruler per line, with a Python checker, the search code and the run
+      logs. The sets in DTS/Data.lean and Challenge.lean are written from these files by
+      tools/gen_lean.py; the SHA-256 of each file is in README.md. The record checks the sets
+      by computer; this project proves the claims in Lean.
+    author_endorsement: "participated"
+  - title: "A structured search for (n,4) difference triangle sets, and optimal sets for 16 <= n <= 22 and n = 24"
+    authors:
+      - "Tyler Satchel Orden"
+    id: "https://aixiv.online/abs/2612.01072"
+    type: "paper"
+    location: "Definition 2.1, Lemma 2.2 (scope bound), Theorem 5.1 (Results), Theorem 7.3 (perfect sets with small sums of lengths)"
+    relationship: "formalizes"
+    note: >-
+      Preprint by the author of this formalization (not peer reviewed). Its definitions of a
+      difference triangle set, scope, sum of lengths and perfect set are the ones formalized;
+      the first sentence of its scope bound (Lemma 2.2) is proved here in the form
+      m(n,4) >= 10n and >= 10n + 1 for odd n; the other parts of Lemma 2.2 are not stated.
+      Theorems 5.1 and 7.3 are formalized as the twelve _main and _optimal theorems (for
+      Theorem 7.3, the sums only; the excess over Corollary 3.3 is not formalized). Its search
+      method and its other results (sum-of-lengths bound, combining construction, memory
+      limit of staircase codes) are not formalized.
+    author_endorsement: "participated"
+  - title: "Higher-order staircase codes"
+    authors:
+      - "Mohannad Shehadeh"
+      - "Frank R. Kschischang"
+      - "Alvin Y. Sukmadji"
+      - "William Kingsford"
+    id: "https://doi.org/10.1109/TIT.2025.3544168"
+    type: "paper"
+    location: "IEEE Trans. Inform. Theory 71(4) (2025) 2517-2538; arXiv:2312.13415"
+    relationship: "background"
+    note: >-
+      States the scope bound and gives optimal (n,4) sets for n = 12 and 13; source of the
+      sum-of-lengths bound and of the memory model mentioned in the Zenodo record. Not used by
+      the proofs.
+    author_endorsement: "not-contacted"
+  - title: "New difference triangle sets by a field-programmable gate array-based search technique"
+    authors:
+      - "Mohannad Shehadeh"
+      - "William Kingsford"
+      - "Frank R. Kschischang"
+    id: "https://doi.org/10.1002/jcd.22009"
+    type: "paper"
+    location: "J. Combin. Des. 34(1) (2026) 37-50; arXiv:2502.19517"
+    relationship: "background"
+    note: >-
+      Optimal (n,4) sets for n = 14 and 15, the previous largest known cases. Not used by the
+      proofs.
+    author_endorsement: "not-contacted"
+
+status:
+  scope: >-
+    Formalized and proved: the scope lower bounds 10n and 10n + 1 (odd n) for every (n,4)
+    difference triangle set; for each of the twelve sets, that it is an (n,4) difference
+    triangle set, its scope, its set of differences (perfect, or 1, ..., scope without one
+    stated value), its sum of lengths, and that no (n,4) difference triangle set has smaller
+    scope. Not done: no statement about earlier literature; nothing about the search; no
+    sum-of-lengths lower bound; nothing about the memory limit of higher-order staircase
+    codes; nothing about n = 23 or n >= 25.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "DTS.scope_ge"
+      file: "DTS/LowerBound.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "DTS.scope_ge_odd"
+      file: "DTS/LowerBound.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "DTS.S16_main, DTS.S17_main, DTS.S18_main, DTS.S19_main, DTS.S20_main, DTS.S21_main, DTS.S22_main, DTS.S24_main, DTS.S16_2333_main, DTS.S18_2948_main, DTS.S18_2950_main, DTS.S20_3637_main"
+      file: "DTS/Sets.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "DTS.S16_optimal, DTS.S17_optimal, DTS.S18_optimal, DTS.S19_optimal, DTS.S20_optimal, DTS.S21_optimal, DTS.S22_optimal, DTS.S24_optimal, DTS.S16_2333_optimal, DTS.S18_2948_optimal, DTS.S18_2950_optimal, DTS.S20_3637_optimal"
+      file: "DTS/Sets.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude (Anthropic) (search code that found the sets)", "Claude Opus 5.5 (Lean files, generator script, registry files)"]
+      framework: "Claude Code"
+      tool_setup: >-
+        AI-assisted, under the author's direction. Claude, a large language model made by
+        Anthropic, wrote and ran the search code that found the sets (November and December
+        2026) and wrote the Lean files, the generator script tools/gen_lean.py and the registry
+        files on the author's machine on 2 December 2026. The data in the Lean files is written
+        by the generator script, which is not trusted, because the kernel checks every
+        property. Claude built the project with Lean 4.35.0 and Mathlib v4.35.0, checked the
+        output of #print axioms and ran the local statement comparison tools/CompareStatements.lean.
+      cost:
+        wall_time: "the Lean files were written on 2 December 2026"
+        spend_usd: "subscription-based, not tracked"
+        hardware: "one laptop"
+      prompting_notes: >-
+        Prompt logs are not included. The task given to the model was to prove the claims of
+        the Zenodo record about the twelve sets in Lean, with kernel computation, no sorry and
+        no native_decide, and the scope lower bounds in general.
+  spend_usd: "subscription-based, not tracked"
+  notes: >-
+    Claude (Anthropic), a large language model, assisted this work under my direction: it
+    wrote and ran the search code that found the sets and the checking code, checked the
+    results and the literature, and assisted with the writing throughout; the text is my own
+    and I take full responsibility for it. No AI system is an author.
+
+fidelity:
+  divergences: >-
+    Rulers are lists of natural numbers in increasing order, not sets of integers; with the
+    first mark 0 and strict increase this loses nothing. Differences use natural-number
+    subtraction, which is exact because later marks are larger. "The differences are
+    distinct" is List.Nodup of the single list of all 10n differences of all rulers. "Perfect"
+    and "exactly 1, ..., scope without h" are stated as List.Perm with List.range' (each value
+    once). Lengths and the scope are largest marks computed with max. The optimality theorems
+    compare the scope of each set with every list of rulers satisfying IsDTS n; they
+    formalize "least scope" without defining m(n,4) as an infimum. n = 0 is allowed (the
+    empty list); the bounds hold trivially there, and every set here has n >= 16. The
+    record's Python checker is not part of the proof.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Claude Opus 5.5 (Anthropic), independent statement audit by a separate session that did not write the formalization, 2 December 2026; verdict faithful after prose fixes, all applied; see INDEPENDENT_STATEMENT_AUDIT_2026-12-02_OPUS.md"
+    - "Claude Opus 5.5 (Anthropic), statement audit written by the same agent session that wrote the formalization (2 December 2026); see STATEMENT_AUDIT.md"
+  notes: >-
+    Reviewed by one AI session separate from the one that wrote the Lean files; not reviewed
+    by a human other than the author. The independent audit found no change needed in any
+    Lean statement or definition; its prose fixes are applied. The sets in the Lean files were compared
+    with the Zenodo files by the generator script and by a separate Python check. The record
+    and the preprint are not peer reviewed.
+
+alignment:
+  namespace: "DTS"
+  statements:
+    - source: "Scope bound m(n,4) >= 10n (preprint, Lemma 2.2, first sentence)"
+      lean: "DTS.scope_ge"
+      module: "DTS.LowerBound"
+      status: "proved"
+    - source: "Scope bound m(n,4) >= 10n + 1 for odd n (preprint, Lemma 2.2, first sentence)"
+      lean: "DTS.scope_ge_odd"
+      module: "DTS.LowerBound"
+      status: "proved"
+    - source: "The eight optimal sets for n = 16 to 22 and n = 24 (preprint, Theorem 5.1; Zenodo files dts_<n>_4_scope<N>*.txt without sumlen)"
+      lean: "DTS.S16_main, DTS.S17_main, DTS.S18_main, DTS.S19_main, DTS.S20_main, DTS.S21_main, DTS.S22_main, DTS.S24_main, and the matching _optimal theorems"
+      module: "DTS.Sets"
+      status: "proved"
+    - source: "The four perfect sets with sums of lengths 2333, 2948, 2950, 3637 (preprint, Theorem 7.3, the sums only; Zenodo files *_sumlen<S>.txt)"
+      lean: "DTS.S16_2333_main, DTS.S18_2948_main, DTS.S18_2950_main, DTS.S20_3637_main, and the matching _optimal theorems"
+      module: "DTS.Sets"
+      status: "proved"
+    - source: "Definitions: ruler, difference triangle set, length, scope, sum of lengths, perfect (preprint, Definition 2.1 and the paragraph after it)"
+      lean: "DTS.rulerDiffs, DTS.diffs, DTS.rulerLen, DTS.scope, DTS.sumLen, DTS.IsRuler, DTS.IsDTS, DTS.IsPerfect"
+      module: "DTS.Defs"
+      status: "other"
+      note: "Definitions, repeated word for word in Challenge.lean."
+
+acknowledgements: >-
+  Lean 4 and Mathlib.

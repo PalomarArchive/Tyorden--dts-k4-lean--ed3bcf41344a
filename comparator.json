@@ -1,0 +1,37 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "DTS.scope_ge",
+    "DTS.scope_ge_odd",
+    "DTS.S16_main",
+    "DTS.S17_main",
+    "DTS.S18_main",
+    "DTS.S19_main",
+    "DTS.S20_main",
+    "DTS.S21_main",
+    "DTS.S22_main",
+    "DTS.S24_main",
+    "DTS.S16_2333_main",
+    "DTS.S18_2948_main",
+    "DTS.S18_2950_main",
+    "DTS.S20_3637_main",
+    "DTS.S16_optimal",
+    "DTS.S17_optimal",
+    "DTS.S18_optimal",
+    "DTS.S19_optimal",
+    "DTS.S20_optimal",
+    "DTS.S21_optimal",
+    "DTS.S22_optimal",
+    "DTS.S24_optimal",
+    "DTS.S16_2333_optimal",
+    "DTS.S18_2948_optimal",
+    "DTS.S18_2950_optimal",
+    "DTS.S20_3637_optimal"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
